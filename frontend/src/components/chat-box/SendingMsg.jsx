@@ -127,7 +127,7 @@ const SendingMsg = ({ selectedUer }) => {
                     {/* Send Button */}
                     <button
                         type="submit"
-                        disabled={!text.trim() && !imagePreview, isLoading}
+                        disabled={(!text.trim() && !imagePreview) || isLoading}
                         className={`p-2.5 rounded-full flex items-center justify-center transition-colors ${text.trim() || imagePreview
                             ? 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer'
                             : 'bg-slate-700 text-slate-500 cursor-not-allowed'
