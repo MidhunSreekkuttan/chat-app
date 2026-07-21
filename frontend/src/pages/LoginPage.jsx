@@ -88,8 +88,7 @@ const LoginPage = () => {
   }
 
   return (
-
-    <div className="min-h-screen bg-black flex items-center justify-center p-4 sm:p-8 overflow-hidden relative">
+    <div className="min-h-[100dvh] bg-black flex items-center justify-center p-4 sm:p-8 overflow-hidden relative">
 
       {/* Background Glow */}
       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-blue-600 blur-[120px] sm:blur-[180px] opacity-30 rounded-full" />
@@ -106,7 +105,6 @@ const LoginPage = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
 
-          {/* LEFT SIDE - Hidden on screens smaller than large (lg) */}
           <div className="hidden lg:flex relative flex-col justify-center items-center px-12 overflow-hidden py-20">
             {/* Blue Glow */}
             <div className="absolute inset-0 bg-blue-500/10" />
@@ -127,131 +125,70 @@ const LoginPage = () => {
           </div>
 
           {/* RIGHT SIDE - Full width on mobile */}
-          <div className="relative flex items-center justify-center p-6 sm:p-12 py-12 sm:py-20 w-full">
+          <div className="relative flex items-center justify-center p-6 sm:p-12 py-8 sm:py-20 w-full">
             {/* Red Glow */}
             <div className="absolute inset-0 bg-red-500/5 lg:block hidden" />
             <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-red-500 blur-[140px] opacity-40 rounded-full hidden lg:block" />
 
             <form onSubmit={submitHandler} className="relative z-10 w-full max-w-md mx-auto">
 
-              <h2 className="text-4xl font-bold text-white">
-                {state === 'login' ? (
-                  "Login"
-                ) : (
-                  "SignUp"
-                )}
+              <h2 className="text-3xl sm:text-4xl font-bold text-white">
+                {state === 'login' ? "Login" : "SignUp"}
               </h2>
 
-              <p className="text-gray-400 mt-2">
+              <p className="text-gray-400 mt-2 text-sm sm:text-base">
                 Enter your credentials to continue
               </p>
 
               {/* Name */}
               {state === "signUp" && (
-                <div className="mt-5 relative">
-                  <User
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                  />
-
+                <div className="mt-4 sm:mt-5 relative">
+                  <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     name='name'
                     value={formData.name}
                     onChange={onChangeHandler}
                     type="text"
                     placeholder="Name or Username"
-                    className="
-                    w-full
-                    bg-white/5
-                    border border-white/10
-                    rounded-xl
-                    pl-12
-                    pr-4
-                    py-4
-                    text-white
-                    outline-none
-                    focus:border-blue-500
-                    backdrop-blur-md
-                  "
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 sm:py-4 text-white outline-none focus:border-blue-500 backdrop-blur-md"
                   />
                 </div>
               )}
 
               {/* Email */}
-              <div className="mt-5 relative">
-                <Mail
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+              <div className="mt-4 sm:mt-5 relative">
+                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   name='email'
                   value={formData.email}
                   onChange={onChangeHandler}
                   type="email"
                   placeholder="Email or Username"
-                  className="
-                    w-full
-                    bg-white/5
-                    border border-white/10
-                    rounded-xl
-                    pl-12
-                    pr-4
-                    py-4
-                    text-white
-                    outline-none
-                    focus:border-blue-500
-                    backdrop-blur-md
-                  "
+                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 sm:py-4 text-white outline-none focus:border-blue-500 backdrop-blur-md"
                 />
               </div>
 
               {/* Password */}
-              <div className="mt-5 relative">
-                <Lock
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+              <div className="mt-4 sm:mt-5 relative">
+                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   name='password'
                   value={formData.password}
                   onChange={onChangeHandler}
                   type={showPassword === "password" ? "password" : "text"}
                   placeholder="Password"
-                  className="
-                    w-full
-                    bg-white/5
-                    border border-white/10
-                    rounded-xl
-                    pl-12
-                    pr-12
-                    py-4
-                    text-white
-                    outline-none
-                    focus:border-red-500
-                    backdrop-blur-md
-                  "
+                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-12 py-3 sm:py-4 text-white outline-none focus:border-red-500 backdrop-blur-md"
                 />
 
                 {showPassword === "password" ? (
-                  <Eye
-                    onClick={() => setShowPassword("text")}
-                    size={18}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"
-                  />
+                  <Eye onClick={() => setShowPassword("text")} size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" />
                 ) : (
-                  <EyeOff
-                    onClick={() => setShowPassword("password")}
-                    size={18}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"
-                  />
+                  <EyeOff onClick={() => setShowPassword("password")} size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" />
                 )}
               </div>
 
               {/* Forget */}
-              <div className="flex mt-5  text-sm">
-
+              <div className="flex mt-4 sm:mt-5 text-sm">
                 <button onClick={() => navigate("/forgetPassword")} type='button' className="text-red-400 hover:text-red-300">
                   Forgot password?
                 </button>
@@ -262,8 +199,8 @@ const LoginPage = () => {
                 className="
                  group
                   w-full
-                  mt-8
-                  py-4
+                  mt-6 sm:mt-8
+                  py-3.5 sm:py-4
                   rounded-xl
                   text-white
                   font-semibold
@@ -280,7 +217,7 @@ const LoginPage = () => {
                     {isLoading ? (
                       <span className='flex justify-center items-center'>
                         Loading...
-                        <Loader className='animate-spin' />
+                        <Loader className='animate-spin ml-2' size={18} />
                       </span>
                     ) : (
                       <span className='flex justify-center gap-1'>
@@ -293,11 +230,11 @@ const LoginPage = () => {
                     {isLoading ? (
                       <span className='flex justify-center items-center'>
                         Loading...
-                        <Loader className='animate-spin' />
+                        <Loader className='animate-spin ml-2' size={18} />
                       </span>
                     ) : (
                       <span className='flex justify-center gap-1'>
-                        SIGN Up <ArrowBigRightDash className=' transition-all duration-300 group-hover:translate-x-2' />
+                        SIGN UP <ArrowBigRightDash className=' transition-all duration-300 group-hover:translate-x-2' />
                       </span>
                     )}
                   </h2>
@@ -305,14 +242,14 @@ const LoginPage = () => {
               </button>
 
               {state === "login" ? (
-                <p className="mt-8 text-center text-gray-400">
+                <p className="mt-6 sm:mt-8 text-center text-gray-400 text-sm sm:text-base">
                   Don't have an account?
                   <span onClick={() => setState("signUp")} className="text-red-400 ml-2 cursor-pointer">
                     Sign Up
                   </span>
                 </p>
               ) : (
-                <p className="mt-8 text-center text-gray-400">
+                <p className="mt-6 sm:mt-8 text-center text-gray-400 text-sm sm:text-base">
                   Already have an account?
                   <span onClick={() => setState("login")} className="text-red-400 ml-2 cursor-pointer">
                     Login

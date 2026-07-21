@@ -50,7 +50,7 @@ const ProfileHeader = () => {
 
   return (
     <div className='p-6 border-b border-black bg-white/10 rounded-2xl'>
-      <div className='flex items-center gap-3'>
+      <div className='flex items-center gap-3 w-full'>
 
         {/* Avatar */}
         <div className='rounded-full'>
@@ -84,19 +84,19 @@ const ProfileHeader = () => {
         </div>
 
         {/* User Name */}
-        <div>
-          <h3 className='text-slate-200 font-medium text-base max-w-[180px] truncate'>
+        <div className='flex flex-col overflow-hidden'>
+          <h3 className='text-slate-200 font-medium text-base truncate'>
             {userData?.name ? userData?.name?.[0]?.toUpperCase() + userData?.name?.slice(1) : ""}
           </h3>
           <p className='text-slate-400 text-xs'>Online</p>
         </div>
 
         {/* Logout */}
-        <div className='flex items-center'>
+        <div className='flex items-center ml-auto'>
           <button
             onClick={logout}
-            className='text-slate-400 hover:text-slate-200 transition-all relative left-25'>
-            <LogOut className='size-5' />
+            className='text-slate-400 hover:text-slate-200 transition-all p-2'>
+            <LogOut className='size-5 sm:size-6' />
           </button>
         </div>
 
