@@ -89,40 +89,25 @@ const LoginPage = () => {
 
   return (
 
-    <div className="min-h-screen bg-black flex items-center justify-center p-8 overflow-hidden relative">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4 sm:p-8 overflow-hidden relative">
 
       {/* Background Glow */}
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600 blur-[180px] opacity-30 rounded-full" />
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600 blur-[180px] opacity-30 rounded-full" />
+      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-blue-600 blur-[120px] sm:blur-[180px] opacity-30 rounded-full" />
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-red-600 blur-[120px] sm:blur-[180px] opacity-30 rounded-full" />
 
       {/* Main Card */}
-      <div
-        className="
-          relative
-          w-full
-          max-w-6xl
-          h-fit
-          rounded-[40px]
-          overflow-hidden
-          border
-          border-white/20
-          backdrop-blur-xl
-          bg-white/5
-          shadow-[0_0_40px_rgba(255,255,255,0.08)]
-        "
-      >
+      <div className="relative w-full max-w-6xl h-fit rounded-[30px] sm:rounded-[40px] overflow-hidden border border-white/20 backdrop-blur-xl bg-white/5 shadow-[0_0_40px_rgba(255,255,255,0.08)]">
 
         {/* Outer Neon Border */}
-        <div className="absolute inset-0 rounded-[40px]">
+        <div className="absolute inset-0 rounded-[30px] sm:rounded-[40px] pointer-events-none">
           <div className="absolute left-0 top-0 h-full w-1 bg-blue-500 shadow-[0_0_25px_5px_#3b82f6]" />
           <div className="absolute right-0 top-0 h-full w-1 bg-red-500 shadow-[0_0_25px_5px_#ef4444]" />
         </div>
 
-        <div className="grid lg:grid-cols-2 h-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
 
-          {/* LEFT SIDE */}
-          <div className="relative flex flex-col justify-center items-center px-12 overflow-hidden">
-
+          {/* LEFT SIDE - Hidden on screens smaller than large (lg) */}
+          <div className="hidden lg:flex relative flex-col justify-center items-center px-12 overflow-hidden py-20">
             {/* Blue Glow */}
             <div className="absolute inset-0 bg-blue-500/10" />
             <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500 blur-[140px] opacity-40 rounded-full" />
@@ -131,35 +116,23 @@ const LoginPage = () => {
               <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-400 to-red-500 flex items-center justify-center text-3xl font-bold">
                 ⚡
               </div>
-
-              <h1 className="mt-8 text-6xl font-black uppercase tracking-widest text-white">
-                Welcome
-              </h1>
-
+              <h1 className="mt-8 text-6xl font-black uppercase tracking-widest text-white">Welcome</h1>
               {state === "login" && (
-                <h2 className="text-6xl font-black uppercase tracking-widest bg-gradient-to-r from-blue-400 to-red-500 bg-clip-text text-transparent">
-                  Back
-                </h2>
+                <h2 className="text-6xl font-black uppercase tracking-widest bg-gradient-to-r from-blue-400 to-red-500 bg-clip-text text-transparent">Back</h2>
               )}
-
               <p className="mt-4 text-gray-400">
-                {state === "login" ? (
-                  "Glad to see you again!"
-                ) : (
-                  "Glad to see you"
-                )}
+                {state === "login" ? "Glad to see you again!" : "Glad to see you"}
               </p>
             </div>
           </div>
 
-          {/* RIGHT SIDE */}
-          <div className="relative flex items-center justify-center p-12">
-
+          {/* RIGHT SIDE - Full width on mobile */}
+          <div className="relative flex items-center justify-center p-6 sm:p-12 py-12 sm:py-20 w-full">
             {/* Red Glow */}
-            <div className="absolute inset-0 bg-red-500/5" />
-            <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-red-500 blur-[140px] opacity-40 rounded-full" />
+            <div className="absolute inset-0 bg-red-500/5 lg:block hidden" />
+            <div className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-red-500 blur-[140px] opacity-40 rounded-full hidden lg:block" />
 
-            <form onSubmit={submitHandler} className="relative z-10 w-full max-w-md">
+            <form onSubmit={submitHandler} className="relative z-10 w-full max-w-md mx-auto">
 
               <h2 className="text-4xl font-bold text-white">
                 {state === 'login' ? (

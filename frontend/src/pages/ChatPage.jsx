@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import ProfileHeader from '../components/ProfileHeader'
 import ActiveTabSwitch from '../components/ActiveTabSwitch'
 import ChatList from '../components/ChatList'
@@ -12,15 +12,18 @@ const ChatPage = () => {
   const [seletedUser, setSeletedUser] = useState(null)
 
   return (
-    <div className='relative flex min-w-screen min-h-screen justify-center items-center text-white'>
-      <div className='flex w-6xl h-[700px] p-4 bg-slate-900 rounded-2xl'>
+    // FIX: Changed min-h-screen to h-[100dvh] for mobile browser compatibility
+    <div className='relative flex w-full h-[100dvh] sm:h-screen justify-center items-center text-white bg-black'>
 
-        {/* Left Side */}
-        <div className='flex flex-col w-80 h-full bg-slate-800/80 backdrop-blur-sm rounded-l-lg'>
+      {/* Container: Full screen on mobile, modal-like on desktop */}
+      <div className='flex w-full h-full sm:h-[90vh] sm:max-w-6xl bg-slate-900 sm:rounded-2xl overflow-hidden sm:shadow-2xl sm:shadow-blue-900/20'>
+
+        {/* Left Side (Sidebar) - Hidden on mobile if a user is selected */}
+        <div className={`flex-col w-full md:w-80 h-full bg-slate-800/80 backdrop-blur-sm sm:rounded-l-lg border-r border-slate-700/50 shrink-0 ${seletedUser ? 'hidden md:flex' : 'flex'}`}>
           <ProfileHeader />
           <ActiveTabSwitch setActiveTab={setActiveTab} activeTab={activeTab} />
 
-          <div className='flex-1 overflow-y-auto p-4 space-y-2'>
+          <div className='flex-1 overflow-y-auto p-3 space-y-2 scrollbar-hide'>
             {
               activeTab === "chats" ?
                 <ChatList setSeletedUser={setSeletedUser} /> :
@@ -29,8 +32,8 @@ const ChatPage = () => {
           </div>
         </div>
 
-        {/* Right Side */}
-        <div className='flex flex-1 flex-col w-full h-full bg-slate-900 backdrop-blur-sm rounded-r-lg'>
+        {/* Right Side (Chat Box) - Hidden on mobile if NO user is selected */}
+        <div className={`flex-1 flex-col w-full h-full bg-slate-900 backdrop-blur-sm sm:rounded-r-lg min-w-0 ${!seletedUser ? 'hidden md:flex' : 'flex'}`}>
           {
             seletedUser ?
               <ChatContainer key={seletedUser._id} seletedUser={seletedUser} setSeletedUser={setSeletedUser} />
