@@ -58,7 +58,7 @@ export const registration = async (req, res) => {
 
             await registrationToken(user._id, res)
 
-            await welcomeMail(user.name, user.email)
+         //   await welcomeMail(user.name, user.email)
 
         } catch (error) {
             console.log(error);
