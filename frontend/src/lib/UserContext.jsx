@@ -5,6 +5,9 @@ import { toast } from "react-hot-toast"
 import { useState } from "react";
 import { useEffect } from "react";
 import axiosInstance from "./axiosInstance";
+import { io } from 'socket.io-client'
+
+const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5000" : "/"
 
 export const UserContext = createContext()
 
@@ -15,6 +18,8 @@ const UserContextProvider = ({ children }) => {
     const [authState, setAuthState] = useState(false)
     const [userData, setUserData] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
+    const [socket, setSocket] = useState(null)
+    const [onlineUsers, setOnlineUsers] = useState([])
 
     // check user is logged in or not
     const checkUserAuth = useCallback(async () => {
@@ -24,6 +29,7 @@ const UserContextProvider = ({ children }) => {
             const { data } = await axiosInstance.get("/api/user/userAuth")
             if (data.success) {
                 setAuthState(true)
+                connectSocket()
             } else {
                 setAuthState(false)
             }
@@ -60,6 +66,29 @@ const UserContextProvider = ({ children }) => {
 
     }, [axiosInstance])
 
+    //socket.io
+    const connectSocket = useCallback(async () => {
+
+        if (socket) return
+
+        const newSocket = io(BASE_URL, { withCredentials: true })
+
+        newSocket.connect()
+        setSocket(newSocket)
+
+        newSocket.on("onlineUser", (userIds) => {
+            setOnlineUsers(userIds)
+        })
+
+    }, [BASE_URL, socket])
+
+    const disconnectSocket = useCallback(() => {
+        if (socket?.connected) {
+            socket.disconnect()
+            setSocket(null)
+        }
+    }, [socket])
+
     // user logout
     const logout = useCallback(async () => {
 
@@ -68,6 +97,7 @@ const UserContextProvider = ({ children }) => {
             const { data } = await axiosInstance.post("/api/user/logout")
             if (data.success) {
                 setAuthState(false)
+                disconnectSocket()
                 toast.success(data.message)
             } else {
                 toast.error(data.messagef)
@@ -78,7 +108,7 @@ const UserContextProvider = ({ children }) => {
             toast.error(error.message)
         }
 
-    }, [axiosInstance])
+    }, [axiosInstance, disconnectSocket()])
 
     const values = useMemo(() => ({
 
@@ -87,9 +117,10 @@ const UserContextProvider = ({ children }) => {
         isLoading,
         logout,
         userData,
-        getUserData
+        getUserData,
+        connectSocket
 
-    }), [axiosInstance, authState, isLoading, logout, userData, getUserData])
+    }), [axiosInstance, authState, isLoading, logout, userData, getUserData, connectSocket])
 
     useEffect(() => {
         checkUserAuth()
