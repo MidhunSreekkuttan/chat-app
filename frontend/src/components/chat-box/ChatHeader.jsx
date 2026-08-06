@@ -1,7 +1,10 @@
-import React, { useEffect } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { XIcon, ChevronLeft } from 'lucide-react'
+import { UserContext } from '../../lib/UserContext'
 
 const ChatHeader = ({ seletedUser, setSeletedUser }) => {
+
+    const { onlineUsers } = useContext(UserContext)
 
     useEffect(() => {
         const handleKey = (e) => {
@@ -30,7 +33,9 @@ const ChatHeader = ({ seletedUser, setSeletedUser }) => {
                     <h3 className='text-slate-200 font-medium truncate'>
                         {seletedUser?.name ? seletedUser?.name?.[0].toUpperCase() + seletedUser?.name?.slice(1) : "UserName"}
                     </h3>
-                    <p className='text-slate-400 text-xs sm:text-sm'>Online</p>
+                    <p className='text-slate-400 text-xs sm:text-sm'>
+                        {onlineUsers?.includes(seletedUser._id) ? "Online" : "Offline"}
+                    </p>
                 </div>
             </div>
 

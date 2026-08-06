@@ -14,10 +14,12 @@ const socketAuthMiddleware = async (socket, next) => {
         const verifyToken = jwt.verify(token, process.env.JWT_SECRET)
         if (!verifyToken) return next(new Error("unautherized - invalid Token"))
 
-        const user = await UserModel.findById(verifyToken.id)
+        const user = await UserModel.findById(verifyToken.id).select("-password")
 
         socket.user = user
         socket.userId = user._id.toString()
+
+        console.log(`Socket user is ${user.name} and userId is ${user._id}`);
 
         next()
 

@@ -118,9 +118,10 @@ const UserContextProvider = ({ children }) => {
         logout,
         userData,
         getUserData,
-        connectSocket
+        connectSocket,
+        onlineUsers
 
-    }), [axiosInstance, authState, isLoading, logout, userData, getUserData, connectSocket])
+    }), [axiosInstance, authState, isLoading, logout, userData, getUserData, connectSocket, onlineUsers])
 
     useEffect(() => {
         checkUserAuth()

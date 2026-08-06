@@ -6,7 +6,7 @@ import axiosInstance from '../lib/axiosInstance';
 
 const ProfileHeader = () => {
 
-  const { logout, authState, userData, getUserData } = useContext(UserContext)
+  const { logout, authState, userData, getUserData, onlineUsers } = useContext(UserContext)
   const [selectedImg, setSelectedImg] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -88,7 +88,9 @@ const ProfileHeader = () => {
           <h3 className='text-slate-200 font-medium text-base truncate'>
             {userData?.name ? userData?.name?.[0]?.toUpperCase() + userData?.name?.slice(1) : ""}
           </h3>
-          <p className='text-slate-400 text-xs'>Online</p>
+          <p className='text-slate-400 text-xs'>
+            {onlineUsers?.includes(userData?.id) ? "Online" : "Ofline"}
+          </p>
         </div>
 
         {/* Logout */}
