@@ -87,7 +87,7 @@ const UserContextProvider = ({ children }) => {
             socket.disconnect()
             setSocket(null)
         }
-    }, [])
+    }, [socket])
 
     // user logout
     const logout = useCallback(async () => {
@@ -100,7 +100,7 @@ const UserContextProvider = ({ children }) => {
                 disconnectSocket()
                 toast.success(data.message)
             } else {
-                toast.error(data.messagef)
+                toast.error(data.message)
             }
 
         } catch (error) {
@@ -108,7 +108,7 @@ const UserContextProvider = ({ children }) => {
             toast.error(error.message)
         }
 
-    }, [axiosInstance, disconnectSocket()])
+    }, [axiosInstance, disconnectSocket])
 
     const values = useMemo(() => ({
 
