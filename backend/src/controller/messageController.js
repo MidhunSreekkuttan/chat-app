@@ -1,6 +1,7 @@
 import MessageModel from "../model/messageModel.js";
 import UserModel from "../model/userModel.js";
 import cloudinary from "../lib/cloudinary.js"
+import { getReceiverSocketId, io } from "../lib/socket.js";
 
 export const getAllContacts = async (req, res) => {
 
@@ -107,6 +108,11 @@ export const sendMessage = async (req, res) => {
             text,
             image: secureUrl ? secureUrl : ""
         })
+
+        const receiverSocketId = getReceiverSocketId(receiverId)
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit("newMessage", message)
+        }
 
         res.json({ success: true, message })
 

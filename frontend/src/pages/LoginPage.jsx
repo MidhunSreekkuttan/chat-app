@@ -9,7 +9,7 @@ const LoginPage = () => {
 
   const navigate = useNavigate()
 
-  const { setAuthState } = useContext(UserContext)
+  const { setAuthState, connectSocket } = useContext(UserContext)
 
   const [state, setState] = useState("login")
   const [showPassword, setShowPassword] = useState("password")
@@ -40,6 +40,7 @@ const LoginPage = () => {
         const { data } = await axiosInstance.post("/api/user/login", formData)
         if (data.success) {
           setAuthState(true)
+          connectSocket()
           toast.success(data.message)
           navigate('/')
         } else {

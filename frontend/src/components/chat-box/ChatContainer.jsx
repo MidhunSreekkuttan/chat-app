@@ -1,7 +1,7 @@
 import React, { useCallback, useContext, useEffect, useRef } from 'react'
 import axiosInstance from '../../lib/axiosInstance';
 import toast from 'react-hot-toast';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import ChatHeader from './ChatHeader';
 import NoMessageHistory from './NoMessageHistory';
 import BouncingChatLoading from '../loading-screen/BouncingChatLoading';
@@ -10,9 +10,10 @@ import SendingMsg from './SendingMsg';
 
 const ChatContainer = ({ seletedUser, setSeletedUser }) => {
 
-  const { userData, getUserData } = useContext(UserContext)
+  const { userData, getUserData, socket } = useContext(UserContext)
 
   const divRef = useRef()
+  const queryClient = useQueryClient()
 
   const getMessagesByuserId = useCallback(async () => {
 
@@ -44,6 +45,27 @@ const ChatContainer = ({ seletedUser, setSeletedUser }) => {
   useEffect(() => {
     getUserData()
   }, [getUserData])
+
+  useEffect(() => {
+    if (!socket) return
+
+    const handleNewMessages = (newMessages) => {
+
+      if (newMessages.senderId !== seletedUser._id) {
+        toast.success("You received a new message");
+        return
+      }
+
+      queryClient.setQueriesData(["messages", seletedUser], (oldData) => {
+        if (!oldData) return [newMessages]
+        return [...oldData, newMessages]
+      })
+    }
+
+    socket.on("newMessage", handleNewMessages)
+
+    return () => socket.off("newMessage", handleNewMessages)
+  }, [socket, queryClient, seletedUser])
 
   useEffect(() => {
     if (divRef.current) {
