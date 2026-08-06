@@ -87,7 +87,7 @@ const UserContextProvider = ({ children }) => {
             socket.disconnect()
             setSocket(null)
         }
-    }, [socket])
+    }, [])
 
     // user logout
     const logout = useCallback(async () => {
@@ -119,9 +119,10 @@ const UserContextProvider = ({ children }) => {
         userData,
         getUserData,
         connectSocket,
-        onlineUsers
+        onlineUsers,
+        socket
 
-    }), [axiosInstance, authState, isLoading, logout, userData, getUserData, connectSocket, onlineUsers])
+    }), [axiosInstance, authState, isLoading, logout, userData, getUserData, connectSocket, onlineUsers, socket])
 
     useEffect(() => {
         checkUserAuth()

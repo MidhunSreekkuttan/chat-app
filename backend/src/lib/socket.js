@@ -21,6 +21,11 @@ io.use(socketAuthMiddleware)
 // Storing Online users
 const userSocketMap = {}
 
+// to verify the user is online or what
+export const getReceiverSocketId = (receiverId) => {
+    return userSocketMap[receiverId]
+}
+
 io.on("connection", (socket) => {
     console.log("A user connected", socket.user?.name);
 
