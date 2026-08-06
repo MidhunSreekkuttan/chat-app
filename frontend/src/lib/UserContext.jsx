@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import axiosInstance from "./axiosInstance";
 import { io } from 'socket.io-client'
 
-const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5000" : "/"
+const BASE_URL = import.meta.env.VITE_MODE === "development" ? "http://localhost:5000" : "/"
 
 export const UserContext = createContext()
 
