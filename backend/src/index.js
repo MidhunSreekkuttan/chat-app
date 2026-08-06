@@ -7,10 +7,9 @@ import connectDB from './lib/connectDB.js'
 import userRouter from './routes/userRouter.js'
 import messageRouter from './routes/messageRouter.js'
 import cors from "cors"
+import { app, server } from './lib/socket.js'
 
 dns.setServers(["1.1.1.1", "8.8.8.8"])
-
-const app = express()
 
 const PORT = process.env.PORT || 3000
 
@@ -26,7 +25,7 @@ app.use("/api/messages", messageRouter) // api end point for messages
 await connectDB()
 
 if (process.env.NODE_ENV !== "production") {
-    app.listen(PORT, () => {
+    server.listen(PORT, () => {
         console.log(`server is running on port http://localhost:${PORT}`);
     })
 }
