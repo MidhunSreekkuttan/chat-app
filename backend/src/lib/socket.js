@@ -35,10 +35,12 @@ io.on("connection", (socket) => {
     io.emit("onlineUser", Object.keys(userSocketMap))
 
     socket.on("disconnect", () => {
-        console.log("A user disconnect", socket.user?.name);
-        delete userSocketMap[userId]
-        io.emit("onlineUser", Object.keys(userSocketMap))
-    })
+        if (userSocketMap[socket.userId] === socket.id) {
+            delete userSocketMap[socket.userId];
+        }
+
+        io.emit("onlineUser", Object.keys(userSocketMap));
+    });
 })
 
 export { app, server, io }

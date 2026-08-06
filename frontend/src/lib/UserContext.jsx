@@ -73,8 +73,14 @@ const UserContextProvider = ({ children }) => {
 
         const newSocket = io(BASE_URL, { withCredentials: true })
 
-        newSocket.connect()
+        newSocket.on("connect", () => {
+            console.log("Connected", newSocket.id);
+        })
         setSocket(newSocket)
+
+        newSocket.on("connect_error", (err) => {
+            console.log("Connect Error:", err.message);
+        });
 
         newSocket.on("onlineUser", (userIds) => {
             setOnlineUsers(userIds)

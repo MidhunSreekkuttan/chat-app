@@ -1,32 +1,42 @@
-import jwt from 'jsonwebtoken'
-import UserModel from '../model/userModel.js'
+import jwt from "jsonwebtoken";
+import UserModel from "../model/userModel.js";
 
 const socketAuthMiddleware = async (socket, next) => {
     try {
 
-        const rawCookie = socket.handshake.headers?.cookie
-        const tokenCookie = rawCookie?.split('; ').find(raw => raw.startsWith('userLogin='))
-        const token = tokenCookie ? tokenCookie.split('=')[1] : null
-        if (!token) {
-            return next(new Error("Authentication error: Token missing"))
+        const rawCookie = socket.handshake.headers?.cookie;
+
+        if (!rawCookie) {
+            return next(new Error("No cookies received"));
         }
 
-        const verifyToken = jwt.verify(token, process.env.JWT_SECRET)
-        if (!verifyToken) return next(new Error("unautherized - invalid Token"))
+        const tokenCookie = rawCookie
+            .split(";")
+            .map(c => c.trim())
+            .find(c => c.startsWith("userLogin="));
 
-        const user = await UserModel.findById(verifyToken.id).select("-password")
+        if (!tokenCookie) {
+            return next(new Error("JWT cookie not found"));
+        }
 
-        socket.user = user
-        socket.userId = user._id.toString()
+        const token = tokenCookie.split("=")[1];
 
-        console.log(`Socket user is ${user.name} and userId is ${user._id}`);
+        const verifyToken = jwt.verify(token, process.env.JWT_SECRET);
 
-        next()
+        const user = await UserModel.findById(verifyToken.id).select("-password");
 
+        if (!user) {
+            return next(new Error("User not found"));
+        }
+
+        socket.user = user;
+        socket.userId = user._id.toString();
+
+        next();
     } catch (error) {
-        console.log(error.message);
-        next(new Error("Error Authendication failed"))
+        console.log("Socket Auth Error:", error.message);
+        next(error);
     }
-}
+};
 
-export default socketAuthMiddleware
+export default socketAuthMiddleware;
