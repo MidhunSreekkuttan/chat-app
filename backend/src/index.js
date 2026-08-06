@@ -12,6 +12,7 @@ import { app, server } from './lib/socket.js'
 dns.setServers(["1.1.1.1", "8.8.8.8"])
 
 const PORT = process.env.PORT || 3000
+const __dirname = path.resolve()
 
 //midleware
 app.use(express.json())
@@ -24,10 +25,16 @@ app.use("/api/messages", messageRouter) // api end point for messages
 
 await connectDB()
 
-if (process.env.NODE_ENV !== "production") {
-    server.listen(PORT, () => {
-        console.log(`server is running on port http://localhost:${PORT}`);
+if (process.env.ENVIRONMENT_VARIABLE === "production") {
+    app.use(express.static(path.join(__dirname, '../frontend/dist')))
+
+    app.get(/.*/, (_, res) => {
+        res.sendFile(path.join(__dirname, '../frontend/dist/index.html'))
     })
 }
+
+server.listen(PORT, () => {
+    console.log(`server is running on port http://localhost:${PORT}`);
+})
 
 export default app
