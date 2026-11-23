@@ -1,7 +1,6 @@
 import { Server } from 'socket.io'
 import http from 'http'
 import express from 'express'
-import dotenv from 'dotenv/config'
 import socketAuthMiddleware from '../middleware/socket.auth.js'
 
 const app = express()
@@ -37,6 +36,7 @@ io.on("connection", (socket) => {
     socket.on("disconnect", () => {
         if (userSocketMap[socket.userId] === socket.id) {
             delete userSocketMap[socket.userId];
+            console.log(`${socket?.user?.name} is discconnect`);
         }
 
         io.emit("onlineUser", Object.keys(userSocketMap));
